@@ -1,0 +1,1390 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="FitClub - современный фитнес-клуб с калькулятором ИМТ и интерактивным функционалом"
+    />
+    <title>FitClub - Фитнес-клуб для тех, кто выбирает результат</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="gym.css" />
+
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <nav>
+        <div class="logo">
+          <div class="logo-icon">F</div>
+          <div class="logo-text">FitClub</div>
+        </div>
+        <ul>
+          <li><a href="#calculator">ИМТ</a></li>
+          <li><a href="#pricing">Цены</a></li>
+          <li><a href="#subscription-calculator">Калькулятор</a></li>
+          <li><a href="#registration">Записаться</a></li>
+          <li><a href="#gallery">Залы и тренеры</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="hero" class="container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1>Фитнес-клуб для тех, кто выбирает результат</h1>
+            <p>
+              Современные залы, профессиональные тренеры и интерактивные
+              инструменты для достижения ваших целей. Рассчитайте свой ИМТ и
+              запишитесь на тренировку прямо сейчас.
+            </p>
+            <div class="hero-buttons">
+              <a href="#calculator" class="btn btn-primary">
+                Рассчитать ИМТ
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                </svg>
+              </a>
+              <a href="#registration" class="btn btn-accent"
+                >Записаться на тренировку</a
+              >
+            </div>
+            <div class="hero-stats">
+              <div class="stat">
+                <div class="stat-number">5+</div>
+                <div class="stat-label">Залов и студий</div>
+              </div>
+              <div class="stat">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">Опытных тренеров</div>
+              </div>
+              <div class="stat">
+                <div class="stat-number">1000+</div>
+                <div class="stat-label">Довольных клиентов</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-image">
+            <img
+              src="https://cdn.b12.io/client_media/MGFRAOUI/13e397f1-1182-11f1-845e-0242ac110002-li8CVyVIrJmkIjUUQ2-TA.jpg"
+              alt="FitClub Gym"
+            />
+            <div class="hero-badge">
+              <p>Откройте для себя</p>
+              <p>Новый уровень фитнеса</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BMI Calculator Section -->
+      <section id="calculator">
+        <div class="container">
+          <h2 class="section-title">Калькулятор ИМТ</h2>
+          <p class="section-subtitle">
+            Узнайте свой индекс массы тела и получите персонализированные
+            рекомендации
+          </p>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="font-size: 1.5rem; margin-bottom: 2rem">
+                Введите ваши данные
+              </h3>
+
+              <form id="bmiForm">
+                <div class="form-group">
+                  <label>Рост (см) <span class="required">*</span></label>
+                  <input type="number" id="height" placeholder="170" required />
+                </div>
+
+                <div class="form-group">
+                  <label>Вес (кг) <span class="required">*</span></label>
+                  <input type="number" id="weight" placeholder="75" required />
+                </div>
+
+                <div class="form-group">
+                  <label>Пол</label>
+                  <select id="gender">
+                    <option value="male">Мужской</option>
+                    <option value="female">Женский</option>
+                  </select>
+                </div>
+
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  style="width: 100%; margin-top: 2rem"
+                  onclick="calculateBMI()"
+                >
+                  Рассчитать ИМТ
+                </button>
+              </form>
+            </div>
+
+            <div id="bmiResult" class="card text-center" style="display: none">
+              <p style="color: var(--muted-foreground); margin-bottom: 1rem">
+                Ваш результат
+              </p>
+              <div
+                id="bmiValue"
+                style="
+                  font-size: 3.5rem;
+                  font-weight: bold;
+                  margin-bottom: 1rem;
+                "
+              ></div>
+              <p
+                id="bmiCategory"
+                style="
+                  font-size: 1.5rem;
+                  font-weight: bold;
+                  margin-bottom: 1.5rem;
+                "
+              ></p>
+              <div
+                style="
+                  background-color: var(--background);
+                  border-radius: 0.5rem;
+                  padding: 1.5rem;
+                  border: 1px solid var(--border);
+                "
+              >
+                <p style="color: var(--muted-foreground); margin-bottom: 1rem">
+                  Рекомендации:
+                </p>
+                <ul
+                  id="recommendations"
+                  style="
+                    text-align: left;
+                    color: var(--foreground);
+                    font-size: 0.875rem;
+                    list-style: none;
+                  "
+                ></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Registration Section -->
+      <section id="registration">
+        <div class="container">
+          <h2 class="section-title">Записаться на тренировку</h2>
+          <p class="section-subtitle">
+            Выберите удобное время и тип тренировки
+          </p>
+
+          <div style="max-width: 42rem; margin: 0 auto">
+            <div
+              id="savedDataAlert"
+              class="alert alert-success"
+              style="display: none"
+            >
+              <strong>✓ Мы запомнили ваши данные</strong><br />
+              Ваши контактные данные загружены для быстрого бронирования
+            </div>
+
+            <form
+              id="registrationForm"
+              class="card"
+              data-form-id="ebcec9b8-dee0-4afd-9d1b-b2a473c15653"
+            >
+              <div class="grid-2" style="max-width: none">
+                <div class="form-group">
+                  <label>Ваше имя <span class="required">*</span></label>
+                  <input type="text" id="regName" placeholder="Иван" required />
+                </div>
+
+                <div class="form-group">
+                  <label>Номер телефона <span class="required">*</span></label>
+                  <input
+                    type="tel"
+                    id="regPhone"
+                    placeholder="+7 (999) 123-45-67"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label>Email <span class="required">*</span></label>
+                  <input
+                    type="email"
+                    id="regEmail"
+                    placeholder="ivan@example.com"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label>Желаемое время <span class="required">*</span></label>
+                  <select id="regTime" required>
+                    <option value="">Выберите время</option>
+                    <option value="09:00 - 11:00">09:00 - 11:00</option>
+                    <option value="11:00 - 13:00">11:00 - 13:00</option>
+                    <option value="13:00 - 15:00">13:00 - 15:00</option>
+                    <option value="15:00 - 17:00">15:00 - 17:00</option>
+                    <option value="17:00 - 19:00">17:00 - 19:00</option>
+                    <option value="19:00 - 21:00">19:00 - 21:00</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Тип тренировки <span class="required">*</span></label>
+                <select id="regWorkout" required>
+                  <option value="">Выберите тип тренировки</option>
+                  <option value="Кардио">Кардио</option>
+                  <option value="Силовой тренинг">Силовой тренинг</option>
+                  <option value="Функциональный фитнес">
+                    Функциональный фитнес
+                  </option>
+                  <option value="Йога и гибкость">Йога и гибкость</option>
+                  <option value="Бокс и ударные техники">
+                    Бокс и ударные техники
+                  </option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="flex items-start gap-2">
+                  <input type="checkbox" id="regConsent" required />
+                  <span
+                    >Я согласен(а) на обработку моих персональных данных и
+                    получение уведомлений о расписании
+                    <span class="required">*</span></span
+                  >
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%">
+                Записаться на тренировку
+              </button>
+
+              <p
+                style="
+                  font-size: 0.75rem;
+                  color: var(--muted-foreground);
+                  text-align: center;
+                  margin-top: 1rem;
+                "
+              >
+                ℹ️ Ваши данные сохраняются в браузере (localStorage) для
+                быстрого повторного бронирования
+              </p>
+            </form>
+
+            <div
+              id="b12-form-done-ebcec9b8-dee0-4afd-9d1b-b2a473c15653"
+              class="hidden"
+            ></div>
+            <div
+              id="b12-form-error-ebcec9b8-dee0-4afd-9d1b-b2a473c15653"
+              class="hidden"
+            ></div>
+
+            <div
+              id="registrationSuccess"
+              class="alert alert-success"
+              style="display: none; margin-top: 2rem; text-align: center"
+            >
+              <strong>✓ Спасибо!</strong><br />
+              Мы получили вашу заявку. Скоро с вами свяжется наш менеджер.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing Section -->
+      <section id="pricing">
+        <div class="container">
+          <h2 class="section-title">Наши подписки</h2>
+          <p class="section-subtitle">
+            Выберите тариф, который подходит именно вам
+          </p>
+
+          <div class="pricing-grid">
+            <!-- Эконом -->
+            <div class="pricing-card" style="animation-delay: 0s">
+              <div class="pricing-content">
+                <h3 class="pricing-name">Эконом</h3>
+                <p class="pricing-description">Основной доступ в клуб</p>
+
+                <div class="pricing-price">
+                  <span class="price-amount">29 990</span>
+                  <span class="price-currency">₸</span>
+                </div>
+                <p class="price-period">в месяц</p>
+
+                <button
+                  class="btn"
+                  style="
+                    width: 100%;
+                    background-color: var(--muted);
+                    color: var(--foreground);
+                    margin-bottom: 2rem;
+                  "
+                >
+                  Выбрать план
+                </button>
+
+                <div class="pricing-features">
+                  <p
+                    style="
+                      font-size: 0.75rem;
+                      color: var(--muted-foreground);
+                      font-weight: 600;
+                      margin-bottom: 1rem;
+                    "
+                  >
+                    ВКЛЮЧЕНО:
+                  </p>
+                  <div class="feature">
+                    <svg
+                      class="feature-icon"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"
+                      />
+                    </svg>
+                    <span class="feature-text">Доступ во все залы</span>
+                  </div>
+                  <div class="feature">
+                    <svg
+                      class="feature-icon"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"
+                      />
+                    </svg>
+                    <span class="feature-text">Групповые тренировки</span>
+                  </div>
+                  <div class="feature">
+                    <svg
+                      class="feature-icon"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"
+                      />
+                    </svg>
+                    <span class="feature-text">Библиотека видео-уроков</span>
+                  </div>
+                  <div class="feature">
+                    <svg
+                      class="feature-icon"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"
+                      />
+                    </svg>
+                    <span class="feature-text">Мобильное приложение</span>
+                  </div>
+                  <div class="feature">
+                    <svg
+                      class="feature-icon"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"
+                      />
+                    </svg>
+                    <span class="feature-text">Группы в WhatsApp</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Стандарт -->
+            <div class="pricing-card popular" style="animation-delay: 0.1s">
+              <div class="pricing-badge">⭐ ПОПУЛЯРНЫЙ</div>
+              <div class="pricing-content">
+                <h3 class="pricing-name">Стандарт</h3>
+                <p class="pricing-description">
+                  Полный доступ с консультациями
+                </p>
+
+                <div class="pricing-price">
+                  <span class="price-amount">49 990</span>
+                  <span class="price-currency">₸</span>
+                </div>
+                <p class="price-period">в месяц</p>
+
+                <button
+                  class="btn btn-primary"
+                  style="width: 100%; margin-bottom: 2rem"
+                >
+                  Выбрать план
+                </button>
+
+                <div class="pricing-features">
+                  <p
+                    style="
+                      font-size: 0.75rem;
+                      color: var(--muted-foreground);
+                      font-weight: 600;
+                      margin-bottom: 1rem;
+                    "
+                  >
+                    ВКЛЮЧЕНО:
+                  </p>
+                  <div class="feature">
+                    <svg
+                      class="feature-icon"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"
+                      />
+                    </svg>
+                    <span class="feature-text">Доступ во все залы</span>
+                  </div>
+                  <div class="feature">
+                    <svg
+                      class="feature-icon"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"
+                      />
+                    </svg>
+                    <span class="feature-text">Все из тарифа Эконом</span>
+                  </div>
+                  <div class="feature">
+                    <svg
+                      class="feature-icon"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"
+                      />
+                    </svg>
+                    <span class="feature-text"
+                      >2 консультации тренера в месяц</span
+                    >
+                  </div>
+                  <div class="feature">
+                    <svg
+                      class="feature-icon"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"
+                      />
+                    </svg>
+                    <span class="feature-text">План питания (базовый)</span>
+                  </div>
+                  <div class="feature">
+                    <svg
+                      class="feature-icon"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"
+                      />
+                    </svg>
+                    <span class="feature-text"
+                      >Приоритет записи на групповые занятия</span
+                    >
+                  </div>
+                  <div class="feature">
+                    <svg
+                      class="feature-icon"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"
+                      />
+                    </svg>
+                    <span class="feature-text"
+                      >Скидка на дополнительные услуги</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Премиум -->
+            <div class="pricing-card accent" style="animation-delay: 0.2s">
+              <div class="pricing-content">
+                <h3 class="pricing-name">Премиум</h3>
+                <p class="pricing-description">VIP с личным тренером</p>
+
+                <div class="pricing-price">
+                  <span class="price-amount">79 990</span>
+                  <span class="price-currency">₸</span>
+                </div>
+                <p class="price-period">в месяц</p>
+
+                <button
+                  class="btn btn-accent"
+                  style="width: 100%; margin-bottom: 2rem"
+                >
+                  Выбрать план
+                </button>
+
+                <div class="pricing-features">
+                  <p
+                    style="
+                      font-size: 0.75rem;
+                      color: var(--muted-foreground);
+                      font-weight: 600;
+                      margin-bottom: 1rem;
+                    "
+                  >
+                    ВКЛЮЧЕНО:
+                  </p>
+                  <div class="feature">
+                    <svg
+                      class="feature-icon"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"
+                      />
+                    </svg>
+                    <span class="feature-text">Все из тарифа Стандарт</span>
+                  </div>
+                  <div class="feature">
+                    <svg
+                      class="feature-icon"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"
+                      />
+                    </svg>
+                    <span class="feature-text"
+                      >Персональный тренер 2 раза в неделю</span
+                    >
+                  </div>
+                  <div class="feature">
+                    <svg
+                      class="feature-icon"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"
+                      />
+                    </svg>
+                    <span class="feature-text"
+                      >Индивидуальный план питания</span
+                    >
+                  </div>
+                  <div class="feature">
+                    <svg
+                      class="feature-icon"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"
+                      />
+                    </svg>
+                    <span class="feature-text"
+                      >Биоимпедансметрия (раз в месяц)</span
+                    >
+                  </div>
+                  <div class="feature">
+                    <svg
+                      class="feature-icon"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"
+                      />
+                    </svg>
+                    <span class="feature-text">Отдельная VIP-зона</span>
+                  </div>
+                  <div class="feature">
+                    <svg
+                      class="feature-icon"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"
+                      />
+                    </svg>
+                    <span class="feature-text">Приоритет всех услуг</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subscription Calculator Section -->
+      <section id="subscription-calculator">
+        <div class="container">
+          <h2 class="section-title">Калькулятор подписки</h2>
+          <p class="section-subtitle">
+            Рассчитайте стоимость вашей подписки с учетом выбранного тренера
+          </p>
+
+          <div class="grid-2">
+            <!-- Input Card -->
+            <div class="card">
+              <h3 style="font-size: 1.5rem; margin-bottom: 2rem">
+                Рассчитайте вашу подписку
+              </h3>
+
+              <!-- Plan Selection -->
+              <div class="form-group">
+                <label style="margin-bottom: 1rem">Выберите план</label>
+                <div style="display: flex; gap: 0.75rem">
+                  <label
+                    class="flex items-start gap-2 p-4"
+                    style="
+                      border: 1px solid var(--border);
+                      border-radius: 0.5rem;
+                      cursor: pointer;
+                      transition: border-color 0.3s;
+                    "
+                  >
+                    <input type="radio" name="calcPlan" value="econom" />
+                    <div>
+                      <p style="font-weight: 600">Эконом</p>
+                      <p
+                        style="
+                          font-size: 0.875rem;
+                          color: var(--muted-foreground);
+                        "
+                      >
+                        29 990 ₸/месяц
+                      </p>
+                    </div>
+                  </label>
+                  <label
+                    class="flex items-start gap-2 p-4"
+                    style="
+                      border: 1px solid var(--border);
+                      border-radius: 0.5rem;
+                      cursor: pointer;
+                      transition: border-color 0.3s;
+                    "
+                  >
+                    <input
+                      type="radio"
+                      name="calcPlan"
+                      value="standart"
+                      checked
+                    />
+                    <div>
+                      <p style="font-weight: 600">Стандарт</p>
+                      <p
+                        style="
+                          font-size: 0.875rem;
+                          color: var(--muted-foreground);
+                        "
+                      >
+                        49 990 ₸/месяц
+                      </p>
+                    </div>
+                  </label>
+                  <label
+                    class="flex items-start gap-2 p-4"
+                    style="
+                      border: 1px solid var(--border);
+                      border-radius: 0.5rem;
+                      cursor: pointer;
+                      transition: border-color 0.3s;
+                    "
+                  >
+                    <input type="radio" name="calcPlan" value="premium" />
+                    <div>
+                      <p style="font-weight: 600">Премиум</p>
+                      <p
+                        style="
+                          font-size: 0.875rem;
+                          color: var(--muted-foreground);
+                        "
+                      >
+                        79 990 ₸/месяц
+                      </p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Trainer Selection -->
+              <div class="form-group" style="margin-top: 2rem">
+                <label style="margin-bottom: 1rem">Тренер</label>
+                <div style="display: flex; flex-direction: column; gap: 0.75rem">
+                  <label
+                    class="flex items-start gap-2 p-4"
+                    style="
+                      border: 1px solid var(--border);
+                      border-radius: 0.5rem;
+                      cursor: pointer;
+                      transition: border-color 0.3s;
+                    "
+                  >
+                    <input
+                      type="radio"
+                      name="calcTrainer"
+                      value="none"
+                      checked
+                    />
+                    <div>
+                      <p style="font-weight: 600">Без тренера</p>
+                    </div>
+                  </label>
+                  <label
+                    class="flex items-start gap-2 p-4"
+                    style="
+                      border: 1px solid var(--border);
+                      border-radius: 0.5rem;
+                      cursor: pointer;
+                      transition: border-color 0.3s;
+                    "
+                  >
+                    <input type="radio" name="calcTrainer" value="once" />
+                    <div>
+                      <p style="font-weight: 600">1 раз в неделю</p>
+                      <p
+                        style="
+                          font-size: 0.875rem;
+                          color: var(--muted-foreground);
+                        "
+                      >
+                        +15 000 ₸/месяц
+                      </p>
+                    </div>
+                  </label>
+                  <label
+                    class="flex items-start gap-2 p-4"
+                    style="
+                      border: 1px solid var(--border);
+                      border-radius: 0.5rem;
+                      cursor: pointer;
+                      transition: border-color 0.3s;
+                    "
+                  >
+                    <input type="radio" name="calcTrainer" value="twice" />
+                    <div>
+                      <p style="font-weight: 600">2 раза в неделю</p>
+                      <p
+                        style="
+                          font-size: 0.875rem;
+                          color: var(--muted-foreground);
+                        "
+                      >
+                        +30 000 ₸/месяц
+                      </p>
+                    </div>
+                  </label>
+                  <label
+                    class="flex items-start gap-2 p-4"
+                    style="
+                      border: 1px solid var(--border);
+                      border-radius: 0.5rem;
+                      cursor: pointer;
+                      transition: border-color 0.3s;
+                    "
+                  >
+                    <input type="radio" name="calcTrainer" value="thrice" />
+                    <div>
+                      <p style="font-weight: 600">3 раза в неделю</p>
+                      <p
+                        style="
+                          font-size: 0.875rem;
+                          color: var(--muted-foreground);
+                        "
+                      >
+                        +45 000 ₸/месяц
+                      </p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Months Selection -->
+              <div class="form-group" style="margin-top: 2rem">
+                <label style="margin-bottom: 1rem">Количество месяцев</label>
+                <div style="display: flex; gap: 1rem; align-items: center">
+                  <input
+                    type="range"
+                    id="monthsSlider"
+                    min="1"
+                    max="12"
+                    value="1"
+                    style="flex: 1"
+                    onchange="updateCalculator()"
+                  />
+                  <input
+                    type="number"
+                    id="monthsInput"
+                    min="1"
+                    max="12"
+                    value="1"
+                    style="width: 4rem; text-align: center"
+                    onchange="updateCalculator()"
+                  />
+                </div>
+                <p
+                  id="discountInfo"
+                  style="
+                    font-size: 0.875rem;
+                    color: var(--accent);
+                    font-weight: 600;
+                    margin-top: 0.75rem;
+                    display: none;
+                  "
+                ></p>
+              </div>
+            </div>
+
+            <!-- Results Card -->
+            <div
+              class="card"
+              style="
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+              "
+            >
+              <p
+                style="
+                  color: var(--muted-foreground);
+                  font-size: 0.75rem;
+                  font-weight: 600;
+                  text-transform: uppercase;
+                  margin-bottom: 1rem;
+                "
+              >
+                Ваша подписка
+              </p>
+
+              <!-- Summary -->
+              <div
+                style="
+                  background-color: var(--background);
+                  border-radius: 0.5rem;
+                  padding: 1.5rem;
+                  border: 1px solid var(--border);
+                  margin-bottom: 2rem;
+                "
+              >
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: 0.5rem;
+                    font-size: 0.875rem;
+                  "
+                >
+                  <span style="color: var(--muted-foreground)">План:</span>
+                  <span id="summaryPlan" style="font-weight: 600"
+                    >Стандарт</span
+                  >
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: 0.5rem;
+                    font-size: 0.875rem;
+                  "
+                >
+                  <span style="color: var(--muted-foreground)">Тренер:</span>
+                  <span id="summaryTrainer" style="font-weight: 600"
+                    >Без тренера</span
+                  >
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    padding-top: 0.5rem;
+                    border-top: 1px solid var(--border);
+                    font-size: 0.875rem;
+                  "
+                >
+                  <span style="color: var(--muted-foreground)"
+                    >Цена за месяц:</span
+                  >
+                  <span id="summaryMonthly" style="font-weight: 600"
+                    >49 990 ₸</span
+                  >
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    margin-top: 0.5rem;
+                    font-size: 0.875rem;
+                  "
+                >
+                  <span style="color: var(--muted-foreground)"
+                    >Количество месяцев:</span
+                  >
+                  <span id="summaryMonths" style="font-weight: 600">1</span>
+                </div>
+              </div>
+
+              <!-- Price Summary -->
+              <div style="margin-bottom: 2rem">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: 1rem;
+                  "
+                >
+                  <span>Стоимость:</span>
+                  <span id="costPrice" style="font-weight: bold">49 990 ₸</span>
+                </div>
+                <div
+                  id="discountRow"
+                  style="
+                    display: none;
+                    margin-bottom: 1rem;
+                    color: var(--accent);
+                  "
+                >
+                  <div style="display: flex; justify-content: space-between">
+                    <span id="discountLabel">Скидка (3%):</span>
+                    <span id="discountAmount" style="font-weight: bold"
+                      >-1 500 ₸</span
+                    >
+                  </div>
+                </div>
+                <div
+                  style="
+                    border-top: 1px solid var(--border);
+                    padding-top: 1rem;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-start;
+                  "
+                >
+                  <span style="color: var(--muted-foreground)">К оплате:</span>
+                  <div style="text-align: right">
+                    <div
+                      id="finalPrice"
+                      style="
+                        font-size: 2.25rem;
+                        font-weight: bold;
+                        color: var(--primary);
+                      "
+                    >
+                      49 990
+                    </div>
+                    <div
+                      id="pricePerMonth"
+                      style="
+                        font-size: 0.875rem;
+                        color: var(--muted-foreground);
+                      "
+                    >
+                      49 990 ₸ в месяц
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                class="btn btn-primary"
+                style="width: 100%; margin-bottom: 1rem"
+              >
+                Оформить подписку
+              </button>
+              <p
+                style="
+                  font-size: 0.75rem;
+                  color: var(--muted-foreground);
+                  text-align: center;
+                "
+              >
+                Вы можете отменить подписку в любой момент
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery Section -->
+      <section id="gallery">
+        <div class="container">
+          <h2 class="section-title">Залы и тренеры</h2>
+          <p class="section-subtitle">
+            Познакомьтесь с нашими современными залами и профессиональными
+            тренерами
+          </p>
+
+          <!-- Gyms -->
+          <h3
+            style="
+              font-size: 1.875rem;
+              font-weight: bold;
+              text-align: center;
+              margin-bottom: 3rem;
+            "
+          >
+            Залы и студии
+          </h3>
+          <div class="gallery-grid" style="margin-bottom: 5rem">
+            <div class="gallery-item" style="animation-delay: 0s">
+              <img
+                class="gallery-image"
+                src="https://cdn.b12.io/client_media/MGFRAOUI/13e397f1-1182-11f1-845e-0242ac110002-li8CVyVIrJmkIjUUQ2-TA.jpg"
+                alt="Кардио Зона"
+              />
+              <div class="gallery-overlay"></div>
+              <div class="gallery-content">
+                <div class="gallery-title">Кардио Зона</div>
+                <div class="gallery-description">
+                  Современный кардио-парк с беговыми дорожками, велотренажерами
+                  и гребными машинами.
+                </div>
+              </div>
+            </div>
+
+            <div class="gallery-item" style="animation-delay: 0.1s">
+              <img
+                class="gallery-image"
+                src="https://cdn.b12.io/client_media/MGFRAOUI/141de598-1182-11f1-b95a-0242ac110002-oop7X1G--O5UZteDEaAp5.jpg"
+                alt="Функциональная Зона"
+              />
+              <div class="gallery-overlay"></div>
+              <div class="gallery-content">
+                <div class="gallery-title">Функциональная Зона</div>
+                <div class="gallery-description">
+                  Просторная площадка для функционального тренинга с
+                  профессиональным оборудованием.
+                </div>
+              </div>
+            </div>
+
+            <div class="gallery-item" style="animation-delay: 0.2s">
+              <img
+                class="gallery-image"
+                src="https://cdn.b12.io/client_media/MGFRAOUI/13b389a7-1182-11f1-8927-0242ac110002-wOKBcmhhCzmDNOsuyFAEh.jpg"
+                alt="Студия Йоги"
+              />
+              <div class="gallery-overlay"></div>
+              <div class="gallery-content">
+                <div class="gallery-title">Студия Йоги</div>
+                <div class="gallery-description">
+                  Спокойная среда для йоги и стретчинга с деревянным полом и
+                  зеркалами.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trainers -->
+          <h3
+            style="
+              font-size: 1.875rem;
+              font-weight: bold;
+              text-align: center;
+              margin-bottom: 3rem;
+            "
+          >
+            Наши тренеры
+          </h3>
+          <div class="gallery-grid">
+            <div class="gallery-item" style="animation-delay: 0s">
+              <img
+                class="gallery-image"
+                src="https://cdn.b12.io/client_media/MGFRAOUI/13a827e1-1182-11f1-8c67-0242ac110002-0Afv8ipZ0mAVBc20sVC3n.jpg"
+                alt="Максим Сильный"
+              />
+              <div class="gallery-overlay"></div>
+              <div class="gallery-content">
+                <div class="gallery-title">Максим Сильный</div>
+                <div class="gallery-description">
+                  Силовой тренинг • 10+ лет опыта в бодибилдинге и пауэрлифтинге
+                </div>
+              </div>
+            </div>
+
+            <div class="gallery-item" style="animation-delay: 0.1s">
+              <img
+                class="gallery-image"
+                src="https://cdn.b12.io/client_media/MGFRAOUI/13a451ed-1182-11f1-b4ce-0242ac110002-PUjQAknLxXzLDZrP8Pi43.jpg"
+                alt="Мария Йога"
+              />
+              <div class="gallery-overlay"></div>
+              <div class="gallery-content">
+                <div class="gallery-title">Мария Йога</div>
+                <div class="gallery-description">
+                  Йога и гибкость • Сертифицированный инструктор хатха и виньяса
+                  йоги
+                </div>
+              </div>
+            </div>
+
+            <div class="gallery-item" style="animation-delay: 0.2s">
+              <img
+                class="gallery-image"
+                src="https://cdn.b12.io/client_media/MGFRAOUI/146621f0-1182-11f1-a738-0242ac110002-9lI2FAKZOs0IRsMtsIpkh.jpg"
+                alt="Алексей Энергия"
+              />
+              <div class="gallery-overlay"></div>
+              <div class="gallery-content">
+                <div class="gallery-title">Алексей Энергия</div>
+                <div class="gallery-description">
+                  Функциональный фитнес • Специалист по HIIT и кроссфит
+                  тренировкам
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Storage Section -->
+      <section id="storage">
+        <div class="container">
+          <h2 class="section-title">Сохранение ваших данных</h2>
+          <p class="section-subtitle">Как мы упрощаем вашу жизнь</p>
+
+          <div class="grid-3">
+            <div class="card" style="animation-delay: 0s">
+              <svg
+                style="
+                  width: 3.5rem;
+                  height: 3.5rem;
+                  background-color: rgba(220, 38, 38, 0.1);
+                  border-radius: 0.5rem;
+                  padding: 1rem;
+                  color: var(--primary);
+                  margin-bottom: 1.5rem;
+                "
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M13 13H11V7H13M13 17H11V15H13M12 2C6.48 2 2 6.48 2 12S6.48 22 12 22 22 17.52 22 12 17.52 2 12 2M12 20C7.59 20 4 16.41 4 12S7.59 4 12 4 20 7.59 20 12 16.41 20 12 20Z"
+                />
+              </svg>
+              <h3
+                style="
+                  font-size: 1.25rem;
+                  font-weight: bold;
+                  margin-bottom: 0.75rem;
+                "
+              >
+                Быстрое бронирование
+              </h3>
+              <p style="color: var(--muted-foreground)">
+                Ваши данные сохраняются локально в браузере, поэтому при
+                следующем визите на сайт вам не нужно будет заново вводить
+                контактную информацию.
+              </p>
+            </div>
+
+            <div class="card" style="animation-delay: 0.1s">
+              <svg
+                style="
+                  width: 3.5rem;
+                  height: 3.5rem;
+                  background-color: rgba(220, 38, 38, 0.1);
+                  border-radius: 0.5rem;
+                  padding: 1rem;
+                  color: var(--primary);
+                  margin-bottom: 1.5rem;
+                "
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M12 1C6.48 1 2 5.48 2 11S6.48 21 12 21 22 16.52 22 11 17.52 1 12 1M10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z"
+                />
+              </svg>
+              <h3
+                style="
+                  font-size: 1.25rem;
+                  font-weight: bold;
+                  margin-bottom: 0.75rem;
+                "
+              >
+                Конфиденциальность
+              </h3>
+              <p style="color: var(--muted-foreground)">
+                Все данные хранятся исключительно на вашем устройстве. Они не
+                передаются на наши серверы до момента отправки формы записи.
+              </p>
+            </div>
+
+            <div class="card" style="animation-delay: 0.2s">
+              <svg
+                style="
+                  width: 3.5rem;
+                  height: 3.5rem;
+                  background-color: rgba(220, 38, 38, 0.1);
+                  border-radius: 0.5rem;
+                  padding: 1rem;
+                  color: var(--primary);
+                  margin-bottom: 1.5rem;
+                "
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12S6.48 22 12 22 22 17.52 22 12 17.52 2 12 2M12 20C7.59 20 4 16.41 4 12S7.59 4 12 4 20 7.59 20 12 16.41 20 12 20M15.88 9.29L10.88 14.29C10.49 14.68 9.86 14.68 9.47 14.29L8.12 12.94C7.73 12.55 7.1 12.55 6.71 12.94C6.32 13.33 6.32 13.96 6.71 14.35L9.47 17.11C9.86 17.5 10.49 17.5 10.88 17.11L16.29 11.7C16.68 11.31 16.68 10.68 16.29 10.29C15.9 9.9 15.27 9.9 14.88 10.29L15.88 9.29Z"
+                />
+              </svg>
+              <h3
+                style="
+                  font-size: 1.25rem;
+                  font-weight: bold;
+                  margin-bottom: 0.75rem;
+                "
+              >
+                Удобство
+              </h3>
+              <p style="color: var(--muted-foreground)">
+                Экономьте время при каждом посещении сайта. Один клик — и ваши
+                данные уже заполнены в форме записи.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-grid">
+          <!-- Contact Info -->
+          <div class="footer-section">
+            <h3>Контакты</h3>
+            <p>
+              <span class="label">Адрес:</span>
+              ул. Фитнеса, 123<br />Алматы, 101000
+            </p>
+            <p>
+              <span class="label">Телефон:</span>
+              <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+            </p>
+            <p>
+              <span class="label">Email:</span>
+              <a href="mailto:info@fitclub.ru">info@fitclub.ru</a>
+            </p>
+          </div>
+
+          <!-- Hours -->
+          <div class="footer-section">
+            <h3>Часы работы</h3>
+            <p><span class="label">Пн–Пт:</span> 06:00 – 23:00</p>
+            <p><span class="label">Сб–Вс:</span> 08:00 – 22:00</p>
+            <p style="margin-top: 1rem; font-size: 0.875rem">
+              Праздничные дни: 10:00 – 18:00
+            </p>
+          </div>
+
+          <!-- Social Links -->
+          <div class="footer-section">
+            <h3>Следите за нами</h3>
+            <div class="social-links">
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon"
+                aria-label="Facebook"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon"
+                aria-label="Instagram"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0m0 2.25a9.75 9.75 0 110 19.5 9.75 9.75 0 010-19.5zm0 1.5a8.25 8.25 0 100 16.5 8.25 8.25 0 000-16.5zm5.5 8.25a5.5 5.5 0 11-11 0 5.5 5.5 0 0111 0z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="https://youtube.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon"
+                aria-label="YouTube"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-bottom">
+          <p class="footer-copyright">© 2026 FitClub. Все права защищены.</p>
+          <div class="footer-links">
+            <a href="#">Политика конфиденциальности</a>
+            <a href="#">Условия использования</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="gym.js"></script>
+  </body>
+</html>
